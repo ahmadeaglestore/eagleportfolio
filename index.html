@@ -174,7 +174,7 @@
 <body class="font-body text-slate-250 antialiased">
 
 <!-- ================= NAVBAR ================= -->
-<header class="fixed top-0 inset-x-0 z-50">
+<!-- <header class="fixed top-0 inset-x-0 z-50">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
     <nav class="glass border border-line rounded-2xl px-5 sm:px-6 py-3.5 flex items-center justify-between shadow-[0_8px_30px_-15px_rgba(0,0,0,0.8)]">
       <a href="#home" class="font-display font-700 text-lg sm:text-xl tracking-tight text-ink flex items-center gap-2">
@@ -193,7 +193,116 @@
       </a>
     </nav>
   </div>
+</header> -->
+
+<!-- ================= NAVBAR (Fully Responsive Mobile View Fixed) ================= -->
+<header class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <nav class="glass border border-line rounded-2xl px-5 sm:px-6 py-3.5 flex items-center justify-between shadow-[0_8px_30px_-15px_rgba(0,0,0,0.8)] relative">
+      
+      <!-- Brand Logo -->
+      <a href="#home" class="font-display font-700 text-lg sm:text-xl tracking-tight text-ink flex items-center gap-2">
+        <span class="text-signal">⌘</span> Mr. Eagle
+      </a>
+
+      <!-- Desktop Menu (Hidden on Mobile, Visible on md screens) -->
+      <div class="hidden md:flex items-center gap-8 font-medium text-sm">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <!-- Right Side Actions -->
+      <div class="flex items-center gap-3">
+        <!-- "Hire Me" Button - Always visible on desktop and mobile -->
+        <a href="#contact" class="btn-primary rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">
+          Hire Me
+        </a>
+
+        <!-- Hamburger toggle button (Visible ONLY on Mobile) -->
+        <button
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-line text-ink hover:border-signal/60 transition-colors bg-surface/50"
+        >
+          <!-- Hamburger Lines (☰) -->
+          <svg id="iconHamburger" class="w-5 h-5 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+          </svg>
+          <!-- Close Icon (✕) -->
+          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Panel (Z-Index Fixed for Overlay) -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden absolute top-[calc(100%+0.5rem)] left-0 right-0 glass border border-line rounded-2xl overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)] z-50"
+      >
+        <div class="flex flex-col p-2 bg-slate-950/90 backdrop-blur-xl">
+          <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-250 hover:text-ink hover:bg-white/5 transition-colors">Home</a>
+          <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-250 hover:text-ink hover:bg-white/5 transition-colors">About</a>
+          <a href="#projects" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-250 hover:text-ink hover:bg-white/5 transition-colors">Projects</a>
+          <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-250 hover:text-ink hover:bg-white/5 transition-colors">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </div>
 </header>
+
+<!-- JavaScript Engine for Hamburger Toggle -->
+<script>
+  (function () {
+    const toggleBtn = document.getElementById('navToggle');
+    const menu = document.getElementById('mobileMenu');
+    const iconHamburger = document.getElementById('iconHamburger');
+    const iconClose = document.getElementById('iconClose');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMenu() {
+      menu.classList.remove('hidden');
+      iconHamburger.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      menu.classList.add('hidden');
+      iconHamburger.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    toggleBtn.addEventListener('click', function (e) {
+      e.stopPropagation(); // Prevents instant closing on click
+      const isOpen = !menu.classList.contains('hidden');
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    // Close menu automatically when clicking any link inside it
+    mobileLinks.forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu when clicking anywhere outside the navbar dropdown
+    document.addEventListener('click', function (e) {
+      if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !toggleBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // Automatically close mobile menu if screen size changes to laptop/desktop
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 768) closeMenu();
+    });
+  })();
+</script>
 
 <!-- ================= HERO ================= -->
 <section id="home" class="relative pt-40 sm:pt-48 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
