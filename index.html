@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Reyan — Mr. Eagle | Web Developer &amp; AI Student</title>
+<meta name="description" content="Ahmad Reyan (Mr. Eagle) — Web Developer &amp; BS Artificial Intelligence Student. Crafting high-performance websites and shaping the future of AI.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+  if (typeof tailwind !== 'undefined') {
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          obsidian: '#0B0F19',
+          surface: '#0F1525',
+          line: '#1B2236',
+          slate: { 350: '#8A95AC', 250: '#B7C0D4' },
+          ink: '#F4F7FA',
+          signal: '#34D8B8',
+          signaldim: '#1F8A77',
+        },
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+        boxShadow: {
+          glow: '0 0 0 1px rgba(52,216,184,0.25), 0 0 40px -5px rgba(52,216,184,0.35)',
+          glowLg: '0 0 0 1px rgba(52,216,184,0.3), 0 0 90px -10px rgba(52,216,184,0.45)',
+        },
+      },
+    },
+  };
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #0B0F19;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(52,216,184,0.07), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(52,216,184,0.05), transparent 35%);
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0B0F19; }
+  ::-webkit-scrollbar-thumb { background: #1B2236; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #34D8B8; }
+
+  .glass {
+    background: rgba(15, 21, 37, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #34D8B8;
+    margin-right: 8px;
+    box-shadow: 0 0 8px 1px rgba(52,216,184,0.8);
+    vertical-align: middle;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #F4F7FA 10%, #34D8B8 60%, #1F8A77 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nav-link {
+    position: relative;
+    color: #B7C0D4;
+    transition: color .25s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0%; height: 1px;
+    background: #34D8B8;
+    transition: width .25s ease;
+  }
+  .nav-link:hover { color: #F4F7FA; }
+  .nav-link:hover::after { width: 100%; }
+
+  .btn-primary {
+    background: #34D8B8;
+    color: #06110D;
+    box-shadow: 0 0 0 1px rgba(52,216,184,0.4), 0 8px 30px -8px rgba(52,216,184,0.55);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(52,216,184,0.6), 0 14px 36px -8px rgba(52,216,184,0.75);
+  }
+
+  .btn-ghost {
+    border: 1px solid #1B2236;
+    color: #F4F7FA;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .btn-ghost:hover {
+    border-color: #34D8B8;
+    background: rgba(52,216,184,0.06);
+    transform: translateY(-2px);
+  }
+
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    border: 1px solid #1B2236;
+    transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover {
+    border-color: rgba(52,216,184,0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+
+  .input-field {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid #1B2236;
+    color: #F4F7FA;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .input-field::placeholder { color: #5A6580; }
+  .input-field:focus {
+    outline: none;
+    border-color: #34D8B8;
+    box-shadow: 0 0 0 3px rgba(52,216,184,0.15);
+  }
+
+  .frame-glow {
+    box-shadow:
+      0 0 0 1px rgba(52,216,184,0.3),
+      0 0 60px -5px rgba(52,216,184,0.35),
+      0 30px 80px -30px rgba(0,0,0,0.8);
+  }
+
+  @keyframes pulseLine {
+    0%, 100% { opacity: .25; }
+    50% { opacity: .9; }
+  }
+  .pulse-node { animation: pulseLine 3s ease-in-out infinite; }
+  .pulse-node-delay { animation: pulseLine 3s ease-in-out infinite; animation-delay: 1s; }
+  .pulse-node-delay2 { animation: pulseLine 3s ease-in-out infinite; animation-delay: 2s; }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .float-slow { animation: floatY 6s ease-in-out infinite; }
+
+  .tag-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-node, .pulse-node-delay, .pulse-node-delay2, .float-slow { animation: none; }
+  }
+</style>
+</head>
+
+<body class="font-body text-slate-250 antialiased">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <nav class="glass border border-line rounded-2xl px-5 sm:px-6 py-3.5 flex items-center justify-between shadow-[0_8px_30px_-15px_rgba(0,0,0,0.8)]">
+      <a href="#home" class="font-display font-700 text-lg sm:text-xl tracking-tight text-ink flex items-center gap-2">
+        <span class="text-signal">⌘</span> Mr. Eagle
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 font-medium text-sm">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <a href="#contact" class="btn-primary rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">
+        Hire Me
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="relative pt-40 sm:pt-48 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+
+  <!-- ambient grid -->
+  <div class="absolute inset-0 -z-10 opacity-[0.07]" style="background-image: linear-gradient(#1B2236 1px, transparent 1px), linear-gradient(90deg, #1B2236 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 md:gap-10 items-center">
+
+    <!-- Left column -->
+    <div class="order-2 md:order-1 text-center md:text-left">
+      <p class="eyebrow tag-eyebrow text-signal text-xs uppercase mb-5 inline-flex items-center justify-center md:justify-start w-full md:w-auto">
+        web_dev × artificial_intelligence
+      </p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-ink">
+        Hi, I'm Ahmad Reyan
+        <span class="block text-gradient mt-1">(Mr. Eagle)</span>
+      </h1>
+      <p class="mt-6 text-base sm:text-lg text-slate-350 max-w-md mx-auto md:mx-0">
+        Crafting high-performance websites &amp; shaping the future of Artificial Intelligence.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-4">
+        <a href="#projects" class="btn-primary rounded-full px-7 py-3 font-semibold text-sm w-full sm:w-auto text-center">
+          View My Work
+        </a>
+        <a href="#contact" class="btn-ghost rounded-full px-7 py-3 font-semibold text-sm w-full sm:w-auto text-center">
+          Let's Talk
+        </a>
+      </div>
+
+      <div class="mt-12 flex items-center justify-center md:justify-start gap-8 text-xs font-mono text-slate-350">
+        <div>
+          <p class="text-ink text-xl font-display font-semibold">BS&nbsp;AI</p>
+          <p class="mt-1">Currently Studying</p>
+        </div>
+        <div class="w-px h-9 bg-line"></div>
+        <div>
+          <p class="text-ink text-xl font-display font-semibold">Frontend</p>
+          <p class="mt-1">Core Specialty</p>
+        </div>
+        <div class="w-px h-9 bg-line"></div>
+        <div>
+          <p class="text-ink text-xl font-display font-semibold">AI-Assisted</p>
+          <p class="mt-1">Dev Workflow</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: Portrait Frame -->
+    <div class="order-1 md:order-2 flex justify-center md:justify-end">
+      <div class="relative w-64 sm:w-80 md:w-[22rem] aspect-[4/5]">
+
+        <!-- glowing node lines (signature element) -->
+        <svg class="absolute -inset-6 w-[calc(100%+3rem)] h-[calc(100%+3rem)] -z-10 pointer-events-none" viewBox="0 0 100 120" preserveAspectRatio="none">
+          <line x1="0" y1="10" x2="35" y2="10" stroke="#34D8B8" stroke-width="0.4" class="pulse-node" />
+          <circle cx="0" cy="10" r="1.2" fill="#34D8B8" class="pulse-node" />
+          <line x1="100" y1="30" x2="68" y2="30" stroke="#34D8B8" stroke-width="0.4" class="pulse-node-delay" />
+          <circle cx="100" cy="30" r="1.2" fill="#34D8B8" class="pulse-node-delay" />
+          <line x1="0" y1="100" x2="30" y2="100" stroke="#34D8B8" stroke-width="0.4" class="pulse-node-delay2" />
+          <circle cx="0" cy="100" r="1.2" fill="#34D8B8" class="pulse-node-delay2" />
+          <line x1="100" y1="110" x2="72" y2="110" stroke="#34D8B8" stroke-width="0.4" class="pulse-node" />
+          <circle cx="100" cy="110" r="1.2" fill="#34D8B8" class="pulse-node" />
+        </svg>
+
+        <div class="float-slow frame-glow rounded-[2rem] overflow-hidden border border-signal/30 bg-surface w-full h-full">
+          <!--
+            ============================================
+            ADD YOUR PORTRAIT HERE
+            Replace the src below with: 1000131111.png
+            Recommended: place the image file in the same
+            folder as this HTML file.
+            ============================================
+          -->
+          <img
+            src="1000131111.png"
+            alt="Ahmad Reyan — Mr. Eagle"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          >
+          <div style="display:none;" class="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-350 px-6 text-center">
+            <!-- <svg class="w-16 h-16 text-signal/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg> -->
+            <p class="font-mono text-xs leading-relaxed">
+              <img src="eaglepic1.jpeg" alt="portfolio image">
+            </p>
+          </div>
+        </div>
+
+        <!-- corner accent badge -->
+        <div class="absolute -bottom-5 -left-5 glass border border-line rounded-2xl px-4 py-3 shadow-glow">
+          <p class="font-mono text-[10px] text-slate-350">STATUS</p>
+          <p class="text-signal text-sm font-semibold flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal animate-pulse"></span> Available for work
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ABOUT & EDUCATION ================= -->
+<section id="about" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-line/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="eyebrow tag-eyebrow text-signal text-xs uppercase mb-4">&lt;about_&amp;_education /&gt;</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Bridging Code &amp; Cognition</h2>
+      <p class="mt-4 text-slate-350">
+        A passionate web developer building modern, high-performance interfaces — currently
+        bridging the gap between frontend engineering and advanced machine learning through a
+        BS in Artificial Intelligence.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Narrative card -->
+      <div class="card rounded-3xl p-8 sm:p-10">
+        <h3 class="font-display text-xl text-ink font-semibold mb-4">The Developer</h3>
+        <p class="text-slate-350 text-sm leading-relaxed">
+          I design and build clean, responsive websites with a strong eye for detail —
+          translating ideas into fast, accessible, pixel-perfect interfaces. Every project
+          is approached with an engineer's discipline and a designer's instinct.
+        </p>
+        <div class="h-px bg-line my-7"></div>
+        <h3 class="font-display text-xl text-ink font-semibold mb-4">The AI Student</h3>
+        <p class="text-slate-350 text-sm leading-relaxed">
+          Alongside my development work, I'm pursuing a BS in Artificial Intelligence —
+          studying how machine learning and intelligent systems will reshape how software
+          gets built, and using AI-assisted workflows to ship better products, faster.
+        </p>
+      </div>
+
+      <!-- Skills card -->
+      <div class="card rounded-3xl p-8 sm:p-10">
+        <h3 class="font-display text-xl text-ink font-semibold mb-6">Core Skills</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex items-center gap-2.5 text-sm text-slate-250 bg-white/[0.02] border border-line rounded-xl px-3.5 py-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> HTML5
+          </div>
+          <div class="flex items-center gap-2.5 text-sm text-slate-250 bg-white/[0.02] border border-line rounded-xl px-3.5 py-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> CSS3
+          </div>
+          <div class="flex items-center gap-2.5 text-sm text-slate-250 bg-white/[0.02] border border-line rounded-xl px-3.5 py-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> JavaScript
+          </div>
+          <div class="flex items-center gap-2.5 text-sm text-slate-250 bg-white/[0.02] border border-line rounded-xl px-3.5 py-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> Tailwind CSS
+          </div>
+          <div class="flex items-center gap-2.5 text-sm text-slate-250 bg-white/[0.02] border border-line rounded-xl px-3.5 py-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> Responsive Design
+          </div>
+          <div class="flex items-center gap-2.5 text-sm text-slate-250 bg-white/[0.02] border border-line rounded-xl px-3.5 py-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> AI-Assisted Dev
+          </div>
+        </div>
+
+        <div class="mt-7 pt-7 border-t border-line">
+          <p class="font-mono text-xs text-slate-350 uppercase mb-2">Currently</p>
+          <p class="text-ink font-semibold text-sm">BS — Artificial Intelligence</p>
+          <p class="text-slate-350 text-sm mt-1">In progress</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-line/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="eyebrow tag-eyebrow text-signal text-xs uppercase mb-4">&lt;featured_projects /&gt;</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Selected Work</h2>
+      <p class="mt-4 text-slate-350">A focused look at what I've been building.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- EagleCore Project Card -->
+      <div class="card rounded-3xl overflow-hidden group">
+        <div class="relative h-56 sm:h-64 bg-gradient-to-br from-surface via-[#101A2E] to-obsidian flex items-center justify-center overflow-hidden">
+          <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#34D8B8 1px, transparent 1px), linear-gradient(90deg, #34D8B8 1px, transparent 1px); background-size: 28px 28px;"></div>
+          <div class="relative z-10 text-center">
+            <p class="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">Eagle<span class="text-signal">Core</span></p>
+            <p class="font-mono text-[11px] text-slate-350 mt-2 uppercase tracking-wide">Web Platform · FAQ System</p>
+          </div>
+          <div class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-signal/10 border border-signal/30 text-signal text-[10px] font-mono">LIVE</div>
+        </div>
+        <div class="p-7 sm:p-8">
+          <h3 class="font-display text-xl text-ink font-semibold">EagleCore</h3>
+          <p class="text-slate-350 text-sm mt-2.5 leading-relaxed">
+            A flagship web build showcasing structured information design and a polished,
+            production-ready FAQ experience — built end to end with modern frontend practices.
+          </p>
+          <a href="https://ahmadeaglestore.github.io/eaglecore/#faq" target="_blank" rel="noopener noreferrer"
+             class="btn-primary mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+            Visit EagleCore
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L6.75 17.25M17.25 6.75H8.25M17.25 6.75v9" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mr. Eagle Store Placeholder -->
+      <div class="card rounded-3xl overflow-hidden">
+        <div class="relative h-56 sm:h-64 bg-gradient-to-br from-surface via-[#101A2E] to-obsidian flex items-center justify-center overflow-hidden">
+          <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(#34D8B8 1px, transparent 1px), linear-gradient(90deg, #34D8B8 1px, transparent 1px); background-size: 28px 28px;"></div>
+          <div class="relative z-10 text-center">
+            <p class="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">Mr. Eagle <span class="text-signal">Store</span></p>
+            <p class="font-mono text-[11px] text-slate-350 mt-2 uppercase tracking-wide">E-Commerce Layout</p>
+          </div>
+          <div class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-white/5 border border-line text-slate-350 text-[10px] font-mono">IN PROGRESS</div>
+        </div>
+        <div class="p-7 sm:p-8">
+          <h3 class="font-display text-xl text-ink font-semibold">Mr. Eagle Store</h3>
+          <p class="text-slate-350 text-sm mt-2.5 leading-relaxed">
+            A premium e-commerce layout concept — product grids, cart flows, and a checkout
+            experience designed for speed and clarity. Coming soon.
+          </p>
+          <button disabled
+             class="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold border border-line text-slate-350 cursor-not-allowed">
+            Coming Soon
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-line/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="eyebrow tag-eyebrow text-signal text-xs uppercase mb-4">&lt;contact /&gt;</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Let's Build Something</h2>
+      <p class="mt-4 text-slate-350">Have a project in mind? Tell me about it.</p>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-8">
+
+      <!-- Sidebar -->
+      <div class="md:col-span-2 space-y-5">
+        <div class="card rounded-3xl p-6 sm:p-7 flex items-start gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-signal/10 border border-signal/30 flex items-center justify-center text-signal">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] text-slate-350 uppercase">Email</p>
+            <a href="mailto:ahmadreyan22883@gmail.com" class="text-ink font-semibold text-sm hover:text-signal transition-colors break-all">
+              ahmadreyan22883@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div class="card rounded-3xl p-6 sm:p-7 flex items-start gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-signal/10 border border-signal/30 flex items-center justify-center text-signal">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a1.5 1.5 0 001.5-1.5v-3.75a1.5 1.5 0 00-1.5-1.5h-2.25a1.5 1.5 0 00-1.5 1.5v.75A12.75 12.75 0 015.25 6v-.75A1.5 1.5 0 003.75 3.75H1.5A1.5 1.5 0 000 5.25v1.5z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] text-slate-350 uppercase">Phone</p>
+            <a href="tel:03239911255" class="text-ink font-semibold text-sm hover:text-signal transition-colors">
+              0323 9911255
+            </a>
+          </div>
+        </div>
+
+        <div class="card rounded-3xl p-6 sm:p-7 flex items-start gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-signal/10 border border-signal/30 flex items-center justify-center text-signal">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] text-slate-350 uppercase">Based In</p>
+            <p class="text-ink font-semibold text-sm">Multan, Pakistan</p>
+          </div>
+        </div>
+
+        <div class="card rounded-3xl p-6 sm:p-7">
+          <p class="font-mono text-[10px] text-slate-350 uppercase mb-2">Response Time</p>
+          <p class="text-ink font-semibold text-sm">Usually within 24 hours</p>
+          <div class="h-px bg-line my-5"></div>
+          <p class="text-slate-350 text-xs leading-relaxed">
+            Open to freelance web development projects, collaborations, and opportunities
+            related to AI-driven applications.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="md:col-span-3">
+        <form
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="card rounded-3xl p-7 sm:p-9 space-y-5"
+        >
+          <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY_HERE with your real Web3Forms access key -->
+          <input type="hidden" name="access_key" value="c52cd324-1328-44c4-a503-2dbaef71a211">
+          <input type="hidden" name="subject" value="New Project Inquiry — Portfolio Site">
+          <input type="hidden" name="from_name" value="Mr. Eagle Portfolio">
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+
+          <div>
+            <label for="name" class="block text-xs font-mono uppercase text-slate-350 mb-2">Name</label>
+            <input
+              type="text" id="name" name="name" required
+              placeholder="Your full name"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm"
+            >
+          </div>
+
+          <div>
+            <label for="email" class="block text-xs font-mono uppercase text-slate-350 mb-2">Email</label>
+            <input
+              type="email" id="email" name="email" required
+              placeholder="you@example.com"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm"
+            >
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-mono uppercase text-slate-350 mb-2">Project Description</label>
+            <textarea
+              id="message" name="message" required rows="5"
+              placeholder="Tell me a bit about what you're building..."
+              class="input-field w-full rounded-xl px-4 py-3 text-sm resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-primary w-full rounded-xl py-3.5 font-semibold text-sm flex items-center justify-center gap-2"
+          >
+            Send Message
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12m0 0l-6-6m6 6l-6 6" />
+            </svg>
+          </button>
+
+          <p class="text-[11px] text-slate-350 text-center font-mono">
+         Your data is secure
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-line/60 py-10 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="font-display text-ink font-semibold flex items-center gap-2">
+      <span class="text-signal">⌘</span> Mr. Eagle
+    </p>
+    <p class="text-slate-350 text-xs font-mono text-center sm:text-right">
+      © 2026 Ahmad Reyan — Web Developer &amp; BS Artificial Intelligence Student.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
